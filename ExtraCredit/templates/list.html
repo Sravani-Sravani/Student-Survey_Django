@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey Submissions</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e0f7fa, #f0fff0);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .floating-header {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.6);
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      font-weight: bold;
+      color: #006633;
+    }
+
+    .quick-actions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .quick-actions a {
+      padding: 10px 15px;
+      border-radius: 50px;
+      background-color: #006633;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .quick-actions a:hover {
+      background-color: #004d26;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-header">🌿 Campus Pulse</div>
+
+<div class="quick-actions">
+   <a href="{% url 'home' %}">Home</a>
+  <a href="{% url 'submit_survey' %}">Submit</a>
+  <a href="{% url 'view_surveys' %}">View</a>
+</div>
+
+<div class="container mt-5 pt-5">
+  <h2 class="mb-4 text-success text-center">Survey Submissions</h2>
+  {% if surveys %}
+  <table class="table table-bordered table-striped">
+    <thead class="table-success">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>City</th>
+        <th>Comments</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for survey in surveys %}
+      <tr>
+        <td>{{ survey.first_name }} {{ survey.last_name }}</td>
+        <td>{{ survey.email }}</td>
+        <td>{{ survey.city }}</td>
+        <td>{{ survey.comments }}</td>
+        <td>
+          <a href="{% url 'edit_survey' survey.id %}" class="btn btn-sm btn-primary">Edit</a>
+          <a href="{% url 'delete_survey' survey.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this survey?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-muted text-center">No surveys found.</p>
+  {% endif %}
+</div>
+
+<footer>
+  © 2025 Campus Pulse · George Mason University
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Pulse | GMU Survey Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #e0f7fa, #f0fff0);
+      overflow-x: hidden;
+    }
+
+    .floating-header {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.6);
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      font-weight: bold;
+      color: #006633;
+    }
+
+    .quick-actions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .quick-actions a {
+      padding: 10px 15px;
+      border-radius: 50px;
+      background-color: #006633;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .quick-actions a:hover {
+      background-color: #004d26;
+    }
+
+    .center-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .center-hero h1 {
+      font-size: 3rem;
+      color: #006633;
+      font-weight: bold;
+    }
+
+    .center-hero p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card-link {
+      text-decoration: none;
+    }
+
+    .glow-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 280px;
+      box-shadow: 0 8px 30px rgba(0, 102, 51, 0.15);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 102, 51, 0.35);
+    }
+
+    .glow-card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    .glow-card h5 {
+      color: #006633;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Header -->
+<div class="floating-header">🌿 Campus Pulse</div>
+
+<!-- Quick Access Buttons -->
+<div class="quick-actions">
+   <a href="{% url 'home' %}">Home</a>
+  <a href="{% url 'submit_survey' %}">Submit</a>
+  <a href="{% url 'view_surveys' %}">View</a>
+</div>
+
+<!-- Hero Section -->
+<section class="center-hero">
+  <h1>Welcome to Your Voice at GMU</h1>
+  <p>Empowering students to shape a smarter, more connected campus.</p>
+
+  <div class="cards mt-4">
+    <a href="{% url 'submit_survey' %}" class="card-link">
+      <div class="glow-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Submit Icon">
+        <h5>Submit Feedback</h5>
+        <p>Make your thoughts count. Share your experience in minutes.</p>
+      </div>
+    </a>
+
+    <a href="{% url 'view_surveys' %}" class="card-link">
+      <div class="glow-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="View Icon">
+        <h5>View Submissions</h5>
+        <p>Access previous responses and see what others shared.</p>
+      </div>
+    </a>
+
+    <a href="https://www2.gmu.edu/" target="_blank" class="card-link">
+      <div class="glow-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="GMU Icon">
+        <h5>Visit GMU</h5>
+        <p>Explore George Mason University's official website.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Campus Pulse · George Mason University
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
